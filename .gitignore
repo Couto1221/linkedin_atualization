@@ -4,3 +4,8 @@
 *.pyc
 .claude/settings.local.json
 validacao/.schema-cache/
+
+# Dados de produção e arquivos-fonte locais
+data/
+dados/
+/linkedin_perfis_cliente.xlsx
