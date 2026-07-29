@@ -1,0 +1,192 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "20000000000000000009",
+  "position": {
+    "x": 24,
+    "y": 412,
+    "z": 800,
+    "height": 284,
+    "width": 1226,
+    "tabOrder": 800
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoEvento"
+                    }
+                  },
+                  "Property": "Nome"
+                }
+              },
+              "queryRef": "FatoEvento.Nome",
+              "nativeQueryRef": "Nome"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoEvento"
+                    }
+                  },
+                  "Property": "Tipo de ocorrência"
+                }
+              },
+              "queryRef": "FatoEvento.Tipo de ocorrência",
+              "nativeQueryRef": "Tipo de ocorrência"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoEvento"
+                    }
+                  },
+                  "Property": "Empresa anterior"
+                }
+              },
+              "queryRef": "FatoEvento.Empresa anterior",
+              "nativeQueryRef": "Empresa anterior"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoEvento"
+                    }
+                  },
+                  "Property": "Empresa atual"
+                }
+              },
+              "queryRef": "FatoEvento.Empresa atual",
+              "nativeQueryRef": "Empresa atual"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoEvento"
+                    }
+                  },
+                  "Property": "Cargo anterior"
+                }
+              },
+              "queryRef": "FatoEvento.Cargo anterior",
+              "nativeQueryRef": "Cargo anterior"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoEvento"
+                    }
+                  },
+                  "Property": "Cargo atual"
+                }
+              },
+              "queryRef": "FatoEvento.Cargo atual",
+              "nativeQueryRef": "Cargo atual"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoEvento"
+                    }
+                  },
+                  "Property": "Narrativa"
+                }
+              },
+              "queryRef": "FatoEvento.Narrativa",
+              "nativeQueryRef": "Narrativa"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoEvento"
+                    }
+                  },
+                  "Property": "Confiança"
+                }
+              },
+              "queryRef": "FatoEvento.Confiança",
+              "nativeQueryRef": "Confiança"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalhamento das ocorrências'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AlternatingRowsNew'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

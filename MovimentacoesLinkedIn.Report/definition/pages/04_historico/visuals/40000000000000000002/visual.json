@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "40000000000000000002",
+  "position": {
+    "x": 24,
+    "y": 92,
+    "z": 100,
+    "height": 290,
+    "width": 760,
+    "tabOrder": 100
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSnapshot"
+                    }
+                  },
+                  "Property": "Data Snapshot"
+                }
+              },
+              "queryRef": "DimSnapshot.Data Snapshot",
+              "nativeQueryRef": "Data Snapshot",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Quantidade de Eventos Histórico"
+                }
+              },
+              "queryRef": "Medidas.Quantidade de Eventos Histórico",
+              "nativeQueryRef": "Quantidade de Eventos Histórico"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimSnapshot"
+                  }
+                },
+                "Property": "Data Snapshot"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Movimentações ao longo do tempo'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

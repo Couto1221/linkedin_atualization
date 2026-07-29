@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "70000000000000000005",
+  "position": {
+    "x": 644,
+    "y": 490,
+    "z": 400,
+    "height": 206,
+    "width": 606,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoQualidadeDados"
+                    }
+                  },
+                  "Property": "Severidade"
+                }
+              },
+              "queryRef": "FatoQualidadeDados.Severidade",
+              "nativeQueryRef": "Severidade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoQualidadeDados"
+                    }
+                  },
+                  "Property": "Código do problema"
+                }
+              },
+              "queryRef": "FatoQualidadeDados.Código do problema",
+              "nativeQueryRef": "Código do problema"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoQualidadeDados"
+                    }
+                  },
+                  "Property": "Descrição"
+                }
+              },
+              "queryRef": "FatoQualidadeDados.Descrição",
+              "nativeQueryRef": "Descrição"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Alertas de qualidade'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AlternatingRowsNew'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

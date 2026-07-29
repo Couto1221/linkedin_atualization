@@ -1,0 +1,6 @@
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/__pycache__/
+*.pyc
+.claude/settings.local.json
+validacao/.schema-cache/

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "40000000000000000003",
+  "position": {
+    "x": 804,
+    "y": 92,
+    "z": 200,
+    "height": 290,
+    "width": 446,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTipoOcorrencia"
+                    }
+                  },
+                  "Property": "Tipo de ocorrência"
+                }
+              },
+              "queryRef": "DimTipoOcorrencia.Tipo de ocorrência",
+              "nativeQueryRef": "Tipo de ocorrência",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Quantidade de Eventos Histórico"
+                }
+              },
+              "queryRef": "Medidas.Quantidade de Eventos Histórico",
+              "nativeQueryRef": "Quantidade de Eventos Histórico"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Quantidade de Eventos Histórico"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Eventos por tipo'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

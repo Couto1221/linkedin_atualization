@@ -1,0 +1,46 @@
+table SeletorComparativo
+	lineageTag: 23ca73b7-d4db-421b-bf44-333f31943039
+
+	column 'Chave Seleção'
+		dataType: string
+		isHidden
+		lineageTag: e6956a31-07a0-40a6-aabf-89d01be04560
+		summarizeBy: none
+		sourceColumn: Chave Seleção
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comparativo
+		dataType: string
+		lineageTag: cb4218a6-da73-4c12-b83e-1731c43811c7
+		summarizeBy: none
+		sourceColumn: Comparativo
+		sortByColumn: Ordem
+
+	column Ordem
+		dataType: string
+		isHidden
+		lineageTag: c844f70b-b9ce-40e3-9fc8-e78fd2cbc2f4
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Snapshot Atual'
+		dataType: string
+		isHidden
+		lineageTag: 44defbf1-3217-44dc-8e3e-d082a49c0e85
+		summarizeBy: none
+		sourceColumn: Chave Snapshot Atual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SeletorComparativo = m
+		mode: import
+		source =
+				let
+					Fonte = Python.Execute(pScriptPython),
+					Tabela = Fonte{[Name="SeletorComparativo"]}[Value]
+				in
+					Tabela
+

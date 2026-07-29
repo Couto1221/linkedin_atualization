@@ -1,0 +1,57 @@
+table FatoStatusPerfil
+	lineageTag: a9436cb0-480b-4413-b29b-7aa7eb6ddaed
+
+	column 'Chave Snapshot Anterior'
+		dataType: string
+		isHidden
+		lineageTag: 0bc9c743-f09f-48e4-8ac4-951dc3c6a30e
+		summarizeBy: none
+		sourceColumn: Chave Snapshot Anterior
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Snapshot Atual'
+		dataType: string
+		isHidden
+		lineageTag: da4fecdf-ef0b-4b93-8ca1-0ceb4ebf0970
+		summarizeBy: none
+		sourceColumn: Chave Snapshot Atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Snapshot Atual'
+		dataType: string
+		lineageTag: bdc02dde-3d3d-4e22-9c55-9792cc1e817a
+		summarizeBy: none
+		sourceColumn: Data Snapshot Atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Perfil'
+		dataType: string
+		isHidden
+		lineageTag: 965a4c5b-e874-4cdd-a875-440ec285f2e8
+		summarizeBy: none
+		sourceColumn: Chave Perfil
+
+	column Nome
+		dataType: string
+		lineageTag: c060c224-81c5-4d5d-9396-e16a6e2e26ab
+		summarizeBy: none
+		sourceColumn: Nome
+
+	column 'Status do perfil'
+		dataType: string
+		lineageTag: bb8e9b18-54c4-4250-9221-e9e7607b01b9
+		summarizeBy: none
+		sourceColumn: Status do perfil
+
+	partition FatoStatusPerfil = m
+		mode: import
+		source =
+				let
+					Fonte = Python.Execute(pScriptPython),
+					Tabela = Fonte{[Name="FatoStatusPerfil"]}[Value]
+				in
+					Tabela
+

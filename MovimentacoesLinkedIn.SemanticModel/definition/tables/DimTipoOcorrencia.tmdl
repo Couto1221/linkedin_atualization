@@ -1,0 +1,65 @@
+table DimTipoOcorrencia
+	lineageTag: 5dd0f743-6b5d-4b02-a48a-62c3686165d1
+
+	column 'Tipo de ocorrência'
+		dataType: string
+		lineageTag: 8697ab32-c1ab-4cd1-9a58-649464354d37
+		summarizeBy: none
+		sourceColumn: Tipo de ocorrência
+		sortByColumn: Ordem
+
+	column 'Grupo da ocorrência'
+		dataType: string
+		lineageTag: d20335f1-6885-4211-ac64-81a03a9efded
+		summarizeBy: none
+		sourceColumn: Grupo da ocorrência
+
+	column Ordem
+		dataType: string
+		isHidden
+		lineageTag: eb04c248-e38f-4da8-b105-23a0ab2984ed
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'É movimentação'
+		dataType: string
+		lineageTag: acb8eed7-a3cf-41d5-8cfd-5dd39419655d
+		summarizeBy: none
+		sourceColumn: É movimentação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'É correção'
+		dataType: string
+		lineageTag: 2fa795ba-a59e-4499-a9ae-97a68fda4ac1
+		summarizeBy: none
+		sourceColumn: É correção
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'É ambiguidade'
+		dataType: string
+		lineageTag: fc02e910-0416-48c6-96a1-21a3d434b1ff
+		summarizeBy: none
+		sourceColumn: É ambiguidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cor
+		dataType: string
+		isHidden
+		lineageTag: 361711a7-89fd-45b4-8f1f-a01937c41c0d
+		summarizeBy: none
+		sourceColumn: Cor
+
+	partition DimTipoOcorrencia = m
+		mode: import
+		source =
+				let
+					Fonte = Python.Execute(pScriptPython),
+					Tabela = Fonte{[Name="DimTipoOcorrencia"]}[Value]
+				in
+					Tabela
+

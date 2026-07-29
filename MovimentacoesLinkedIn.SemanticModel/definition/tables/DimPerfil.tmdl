@@ -1,0 +1,52 @@
+table DimPerfil
+	lineageTag: 2eaeb0f5-4394-4c98-8b4e-db486dc30af2
+
+	column 'Chave Perfil'
+		dataType: string
+		isHidden
+		lineageTag: 17f60406-3e52-4d9c-820b-e2e7b1a51163
+		summarizeBy: none
+		sourceColumn: Chave Perfil
+
+	column Nome
+		dataType: string
+		lineageTag: 60f83b8c-f301-402f-b92e-6bceba3773ba
+		summarizeBy: none
+		sourceColumn: Nome
+
+	column 'URL LinkedIn'
+		dataType: string
+		lineageTag: 00623526-edda-4f03-83a8-c90bb28c307f
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: URL LinkedIn
+
+	column Headline
+		dataType: string
+		lineageTag: 14d8a1f1-e0d5-46a0-8771-a49114bdecdb
+		summarizeBy: none
+		sourceColumn: Headline
+
+	column Localização
+		dataType: string
+		lineageTag: f807a037-4fca-4c55-b6ee-9f44df930cc1
+		summarizeBy: none
+		sourceColumn: Localização
+
+	column Conexões
+		dataType: string
+		lineageTag: ce84dcfc-5b7b-4441-8279-445ac2b22aa0
+		summarizeBy: none
+		sourceColumn: Conexões
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPerfil = m
+		mode: import
+		source =
+				let
+					Fonte = Python.Execute(pScriptPython),
+					Tabela = Fonte{[Name="DimPerfil"]}[Value]
+				in
+					Tabela
+

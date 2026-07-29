@@ -1,0 +1,55 @@
+table DimEmpresa
+	lineageTag: 69d05f39-0475-4a1d-a443-5e73369f86bf
+
+	column 'Chave Empresa'
+		dataType: string
+		isHidden
+		lineageTag: 84a9a088-a05e-4c18-9400-5c015980dc80
+		summarizeBy: none
+		sourceColumn: Chave Empresa
+
+	column 'Company ID'
+		dataType: string
+		lineageTag: a365457a-f506-4303-8df5-1bdedfab6977
+		summarizeBy: none
+		sourceColumn: Company ID
+
+	column Empresa
+		dataType: string
+		lineageTag: 4ebcff6a-a456-432d-b35c-e8f96a230f48
+		summarizeBy: none
+		sourceColumn: Empresa
+
+	column 'Possui Company ID'
+		dataType: string
+		lineageTag: db5f7bc0-4bc0-4d94-aaff-77b5c02e90eb
+		summarizeBy: none
+		sourceColumn: Possui Company ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primeira aparição'
+		dataType: string
+		lineageTag: 0c7e1457-825e-4fa7-bee8-0a62103760f7
+		summarizeBy: none
+		sourceColumn: Primeira aparição
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Última aparição'
+		dataType: string
+		lineageTag: 063b699a-ee76-4309-ba64-0160480c0d2b
+		summarizeBy: none
+		sourceColumn: Última aparição
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimEmpresa = m
+		mode: import
+		source =
+				let
+					Fonte = Python.Execute(pScriptPython),
+					Tabela = Fonte{[Name="DimEmpresa"]}[Value]
+				in
+					Tabela
+

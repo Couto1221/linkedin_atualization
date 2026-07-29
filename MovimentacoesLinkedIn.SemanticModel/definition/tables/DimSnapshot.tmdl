@@ -1,0 +1,106 @@
+table DimSnapshot
+	lineageTag: 3688e4b7-1873-4fb5-bdbd-1a177ff97c9b
+
+	column 'Chave Snapshot'
+		dataType: string
+		isHidden
+		lineageTag: a9f7cac2-deb9-4b5f-93c1-6cb3d8662a75
+		summarizeBy: none
+		sourceColumn: Chave Snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Snapshot'
+		dataType: string
+		lineageTag: 1d6a73a4-8346-4049-9e37-fb8a8d2bd8e0
+		summarizeBy: none
+		sourceColumn: Data Snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês/Ano
+		dataType: string
+		lineageTag: 0c79d7d1-d039-4d8c-868c-d3343602480e
+		summarizeBy: none
+		sourceColumn: Mês/Ano
+		sortByColumn: Ordem
+
+	column Ano
+		dataType: string
+		lineageTag: d505054b-ba79-4409-866c-16be7507d597
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: string
+		isHidden
+		lineageTag: b9a0710c-8153-4676-9be7-3138b9adb387
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Snapshot Anterior'
+		dataType: string
+		isHidden
+		lineageTag: b89fede3-493d-47c8-a465-1ed8f36669f8
+		summarizeBy: none
+		sourceColumn: Chave Snapshot Anterior
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Snapshot Anterior'
+		dataType: string
+		lineageTag: 96fe2bfe-91a4-4da0-995a-7b7f8efdd6b7
+		summarizeBy: none
+		sourceColumn: Data Snapshot Anterior
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rótulo Comparativo'
+		dataType: string
+		lineageTag: 72749a16-4b2f-483f-ac75-20ecf916e5f3
+		summarizeBy: none
+		sourceColumn: Rótulo Comparativo
+
+	column 'É Snapshot Inicial'
+		dataType: string
+		lineageTag: 4a248f32-1e03-47fd-abba-c168ff534f04
+		summarizeBy: none
+		sourceColumn: É Snapshot Inicial
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'É Mais Recente'
+		dataType: string
+		lineageTag: 5d3dd8b8-aa55-41fb-a29b-02314b18f135
+		summarizeBy: none
+		sourceColumn: É Mais Recente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Caminho Arquivo'
+		dataType: string
+		isHidden
+		lineageTag: 5812eda4-8035-45ac-a866-ca5a5b4d9380
+		summarizeBy: none
+		sourceColumn: Caminho Arquivo
+
+	column 'Hash SHA256'
+		dataType: string
+		isHidden
+		lineageTag: 24099530-7fdc-4933-9a37-6c88819f35b4
+		summarizeBy: none
+		sourceColumn: Hash SHA256
+
+	partition DimSnapshot = m
+		mode: import
+		source =
+				let
+					Fonte = Python.Execute(pScriptPython),
+					Tabela = Fonte{[Name="DimSnapshot"]}[Value]
+				in
+					Tabela
+

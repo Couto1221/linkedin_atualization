@@ -1,0 +1,85 @@
+table FatoPerfilSnapshot
+	lineageTag: 437f3b1e-9645-435e-b318-8e8338030ff5
+
+	column 'Chave Snapshot'
+		dataType: string
+		isHidden
+		lineageTag: 6c8d42d7-2d56-4421-8599-97ff3bae27ed
+		summarizeBy: none
+		sourceColumn: Chave Snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Snapshot'
+		dataType: string
+		lineageTag: 40dcce1f-ffb4-4e9d-8973-db8522976c25
+		summarizeBy: none
+		sourceColumn: Data Snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Perfil'
+		dataType: string
+		isHidden
+		lineageTag: cad78b7b-b3db-45e1-a760-d28d3b58820e
+		summarizeBy: none
+		sourceColumn: Chave Perfil
+
+	column Nome
+		dataType: string
+		lineageTag: 15c6ba06-6439-4081-814d-05fe9d79ac34
+		summarizeBy: none
+		sourceColumn: Nome
+
+	column 'URL LinkedIn'
+		dataType: string
+		lineageTag: 10b54f83-e570-4210-accd-928ef4d35229
+		summarizeBy: none
+		sourceColumn: URL LinkedIn
+
+	column Headline
+		dataType: string
+		lineageTag: 67ec6ea1-d1f3-4466-b748-277c31a6b4e5
+		summarizeBy: none
+		sourceColumn: Headline
+
+	column Localização
+		dataType: string
+		lineageTag: fb1de4d7-8417-48b4-90b6-66b381fc4dba
+		summarizeBy: none
+		sourceColumn: Localização
+
+	column Conexões
+		dataType: string
+		lineageTag: ef1de4cd-297f-47aa-b3c7-9389b9d2b9cc
+		summarizeBy: none
+		sourceColumn: Conexões
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de experiências'
+		dataType: string
+		lineageTag: ecf5a299-ba5c-4d83-9b80-b6f0e8f7ae1c
+		summarizeBy: none
+		sourceColumn: Quantidade de experiências
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Linha de origem'
+		dataType: string
+		isHidden
+		lineageTag: 5aa9cdde-9c6a-4164-99fb-4ae96db78f45
+		summarizeBy: none
+		sourceColumn: Linha de origem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FatoPerfilSnapshot = m
+		mode: import
+		source =
+				let
+					Fonte = Python.Execute(pScriptPython),
+					Tabela = Fonte{[Name="FatoPerfilSnapshot"]}[Value]
+				in
+					Tabela
+

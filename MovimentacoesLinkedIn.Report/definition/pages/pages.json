@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "01_resumo_mensal",
+    "02_movimentacoes",
+    "03_perfis_vinculos",
+    "04_historico",
+    "05_qualidade_dados",
+    "06_metodologia",
+    "07_detalhe_perfil"
+  ],
+  "activePageName": "04_historico"
+}

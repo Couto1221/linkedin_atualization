@@ -1,0 +1,28 @@
+table DimStatusPerfil
+	lineageTag: 0f8ff738-3bf6-4b00-94a9-d336c9e3187d
+
+	column 'Status do perfil'
+		dataType: string
+		lineageTag: 3511d1f8-804c-4105-9de6-ea02784604a9
+		summarizeBy: none
+		sourceColumn: Status do perfil
+		sortByColumn: Ordem
+
+	column Ordem
+		dataType: string
+		isHidden
+		lineageTag: 5b24e304-01a1-4de3-9d1b-72bf802de79e
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimStatusPerfil = m
+		mode: import
+		source =
+				let
+					Fonte = Python.Execute(pScriptPython),
+					Tabela = Fonte{[Name="DimStatusPerfil"]}[Value]
+				in
+					Tabela
+

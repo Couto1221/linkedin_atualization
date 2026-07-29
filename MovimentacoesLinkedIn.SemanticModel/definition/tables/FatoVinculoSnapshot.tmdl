@@ -1,0 +1,192 @@
+table FatoVinculoSnapshot
+	lineageTag: 7cb54724-c9af-442d-8e85-83db00db502a
+
+	column 'Chave Vínculo Snapshot'
+		dataType: string
+		isHidden
+		lineageTag: 856efa44-f08b-4ef9-956b-3e2d77f2a6e2
+		summarizeBy: none
+		sourceColumn: Chave Vínculo Snapshot
+
+	column 'Chave Snapshot'
+		dataType: string
+		isHidden
+		lineageTag: 3cb2929a-27a6-4fe3-8c6d-6f09e26bc693
+		summarizeBy: none
+		sourceColumn: Chave Snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Snapshot'
+		dataType: string
+		lineageTag: 996687ed-b054-47b7-a64d-c301a586ed57
+		summarizeBy: none
+		sourceColumn: Data Snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Perfil'
+		dataType: string
+		isHidden
+		lineageTag: 0d4244e6-a19d-4344-820e-1ecd45693b06
+		summarizeBy: none
+		sourceColumn: Chave Perfil
+
+	column Nome
+		dataType: string
+		lineageTag: 3424bc2a-0fe2-4928-87ec-52b9cddecdad
+		summarizeBy: none
+		sourceColumn: Nome
+
+	column 'Chave Empresa'
+		dataType: string
+		isHidden
+		lineageTag: 84f83fa2-f4fc-43b7-9915-2344d36702c7
+		summarizeBy: none
+		sourceColumn: Chave Empresa
+
+	column 'Company ID'
+		dataType: string
+		lineageTag: fdff3843-a0be-4be8-ad02-c0dec8ea1110
+		summarizeBy: none
+		sourceColumn: Company ID
+
+	column Empresa
+		dataType: string
+		lineageTag: fbff4221-5ba8-4c49-ad01-2ce2fd096885
+		summarizeBy: none
+		sourceColumn: Empresa
+
+	column 'Empresa normalizada'
+		dataType: string
+		isHidden
+		lineageTag: f15b0c76-e369-4100-94ba-e7fc9a8fcc21
+		summarizeBy: none
+		sourceColumn: Empresa normalizada
+
+	column Cargo
+		dataType: string
+		lineageTag: 732032ed-87ad-4d80-bb92-38568e688874
+		summarizeBy: none
+		sourceColumn: Cargo
+
+	column 'Cargo normalizado'
+		dataType: string
+		isHidden
+		lineageTag: 9bb7d28e-df15-4ad6-a096-a7a334409f81
+		summarizeBy: none
+		sourceColumn: Cargo normalizado
+
+	column 'Início bruto'
+		dataType: string
+		lineageTag: c894ad5e-df2a-4351-aec2-8a11104265e9
+		summarizeBy: none
+		sourceColumn: Início bruto
+
+	column Início
+		dataType: string
+		lineageTag: e9f7dca9-90c6-41dd-a36c-4cf1f1e095c6
+		summarizeBy: none
+		sourceColumn: Início
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início precisão'
+		dataType: string
+		lineageTag: 484b2614-6428-43fa-8815-cb416d53b0ba
+		summarizeBy: none
+		sourceColumn: Início precisão
+
+	column 'Início rótulo'
+		dataType: string
+		lineageTag: b6b731c9-d652-41db-b961-a23e33296220
+		summarizeBy: none
+		sourceColumn: Início rótulo
+
+	column 'Fim bruto'
+		dataType: string
+		lineageTag: ce1b0a69-e960-4cb9-ae36-a2e4d9e0ec47
+		summarizeBy: none
+		sourceColumn: Fim bruto
+
+	column Fim
+		dataType: string
+		lineageTag: 4d8eb56f-5c34-4aa6-8acb-bf40a3741922
+		summarizeBy: none
+		sourceColumn: Fim
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fim precisão'
+		dataType: string
+		lineageTag: 9de22252-784b-40b9-9427-b46f80071971
+		summarizeBy: none
+		sourceColumn: Fim precisão
+
+	column 'Fim rótulo'
+		dataType: string
+		lineageTag: 677b0119-116d-4566-abc8-ed8721a04842
+		summarizeBy: none
+		sourceColumn: Fim rótulo
+
+	column 'É atual'
+		dataType: string
+		lineageTag: 7dc694bf-63c5-4c43-880b-eeceda82502a
+		summarizeBy: none
+		sourceColumn: É atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column Duração
+		dataType: string
+		lineageTag: 30484a3c-1542-4dc2-8eb1-e7f00c61c4a8
+		summarizeBy: none
+		sourceColumn: Duração
+
+	column 'Tipo bruto'
+		dataType: string
+		lineageTag: 6c337ab7-7a44-47b8-b221-41583b2d094b
+		summarizeBy: none
+		sourceColumn: Tipo bruto
+
+	column Tipo
+		dataType: string
+		lineageTag: e5253cbc-7822-46a0-b610-d041126d6b1e
+		summarizeBy: none
+		sourceColumn: Tipo
+
+	column 'É duplicata exata'
+		dataType: string
+		lineageTag: 0e5d5f81-5e12-4682-85ca-b4cc3187b528
+		summarizeBy: none
+		sourceColumn: É duplicata exata
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordem da duplicata'
+		dataType: string
+		isHidden
+		lineageTag: 8e09157c-c5b3-4ed0-bf3b-727e785075ef
+		summarizeBy: none
+		sourceColumn: Ordem da duplicata
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Linha de origem'
+		dataType: string
+		isHidden
+		lineageTag: 007290cc-a221-4823-afe0-1d24baf87eb8
+		summarizeBy: none
+		sourceColumn: Linha de origem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FatoVinculoSnapshot = m
+		mode: import
+		source =
+				let
+					Fonte = Python.Execute(pScriptPython),
+					Tabela = Fonte{[Name="FatoVinculoSnapshot"]}[Value]
+				in
+					Tabela
+

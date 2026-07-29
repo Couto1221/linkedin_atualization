@@ -1,0 +1,52 @@
+relationship rel_perfil_snapshot
+	fromColumn: FatoPerfilSnapshot.'Chave Perfil'
+	toColumn: DimPerfil.'Chave Perfil'
+
+relationship rel_vinculo_perfil
+	fromColumn: FatoVinculoSnapshot.'Chave Perfil'
+	toColumn: DimPerfil.'Chave Perfil'
+
+relationship rel_vinculo_empresa
+	fromColumn: FatoVinculoSnapshot.'Chave Empresa'
+	toColumn: DimEmpresa.'Chave Empresa'
+
+relationship rel_status_perfil
+	fromColumn: FatoStatusPerfil.'Chave Perfil'
+	toColumn: DimPerfil.'Chave Perfil'
+
+relationship rel_status_tipo
+	fromColumn: FatoStatusPerfil.'Status do perfil'
+	toColumn: DimStatusPerfil.'Status do perfil'
+
+relationship rel_evento_perfil
+	fromColumn: FatoEvento.'Chave Perfil'
+	toColumn: DimPerfil.'Chave Perfil'
+
+relationship rel_evento_tipo
+	fromColumn: FatoEvento.'Tipo de ocorrência'
+	toColumn: DimTipoOcorrencia.'Tipo de ocorrência'
+
+relationship rel_qualidade_perfil
+	fromColumn: FatoQualidadeDados.'Chave Perfil'
+	toColumn: DimPerfil.'Chave Perfil'
+
+relationship rel_snapshot_perfil
+	fromColumn: FatoPerfilSnapshot.'Chave Snapshot'
+	toColumn: DimSnapshot.'Chave Snapshot'
+
+relationship rel_snapshot_vinculo
+	fromColumn: FatoVinculoSnapshot.'Chave Snapshot'
+	toColumn: DimSnapshot.'Chave Snapshot'
+
+relationship rel_snapshot_qualidade
+	fromColumn: FatoQualidadeDados.'Chave Snapshot'
+	toColumn: DimSnapshot.'Chave Snapshot'
+
+relationship rel_snapshot_status
+	fromColumn: FatoStatusPerfil.'Chave Snapshot Atual'
+	toColumn: DimSnapshot.'Chave Snapshot'
+
+relationship rel_snapshot_evento
+	fromColumn: FatoEvento.'Chave Snapshot Atual'
+	toColumn: DimSnapshot.'Chave Snapshot'
+

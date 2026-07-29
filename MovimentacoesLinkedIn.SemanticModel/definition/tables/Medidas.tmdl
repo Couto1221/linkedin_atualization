@@ -1,0 +1,150 @@
+table Medidas
+	lineageTag: 2480f601-9958-4a3b-b065-87ac359dd7ca
+
+	/// Chave do comparativo aplicado aos fatos.
+	measure 'Chave Snapshot Selecionado' =
+			VAR Escolha = SELECTEDVALUE(SeletorComparativo[Chave Snapshot Atual])
+			RETURN COALESCE(Escolha, MAXX(FILTER(DimSnapshot, DimSnapshot[É Mais Recente]), DimSnapshot[Chave Snapshot]))
+		formatString: 0
+		displayFolder: Seleção
+		lineageTag: be4e1ff3-1d17-4db9-8633-0893f7a1703e
+
+	/// Título do comparativo selecionado.
+	measure 'Título do Comparativo' =
+			VAR Chave = [Chave Snapshot Selecionado]
+			RETURN COALESCE(MAXX(FILTER(DimSnapshot, DimSnapshot[Chave Snapshot] = Chave), DimSnapshot[Rótulo Comparativo]), "Comparativo indisponível")
+		formatString: @
+		displayFolder: Seleção
+		lineageTag: 72b2f88d-81e2-4fe7-a532-73faf8f3fd16
+
+	/// Total de perfis presentes no snapshot selecionado.
+	measure 'Total de Perfis' =
+			VAR Chave = [Chave Snapshot Selecionado]
+			RETURN CALCULATE(DISTINCTCOUNT(FatoPerfilSnapshot[Chave Perfil]), TREATAS({Chave}, FatoPerfilSnapshot[Chave Snapshot]))
+		formatString: #,##0
+		displayFolder: Resumo
+		lineageTag: 3e1233b4-1eae-402b-a8c1-317eba13b346
+
+	/// Perfis presentes nos dois snapshots do comparativo.
+	measure 'Perfis Comparáveis' =
+			VAR Chave = [Chave Snapshot Selecionado]
+			RETURN CALCULATE(DISTINCTCOUNT(FatoStatusPerfil[Chave Perfil]), TREATAS({Chave}, FatoStatusPerfil[Chave Snapshot Atual]), FatoStatusPerfil[Status do perfil] = "Perfil comparável")
+		formatString: #,##0
+		displayFolder: Resumo
+		lineageTag: ccbf294e-cb62-440b-a9e6-bacfb3dece65
+
+	/// Perfis adicionados à lista monitorada no comparativo.
+	measure 'Novos Perfis' =
+			VAR Chave = [Chave Snapshot Selecionado]
+			RETURN CALCULATE(DISTINCTCOUNT(FatoStatusPerfil[Chave Perfil]), TREATAS({Chave}, FatoStatusPerfil[Chave Snapshot Atual]), FatoStatusPerfil[Status do perfil] = "Novo perfil")
+		formatString: #,##0
+		displayFolder: Resumo
+		lineageTag: d295ccf8-b4b9-4966-97a5-c14dbb17abff
+
+	/// Perfis que deixaram de constar no snapshot atual.
+	measure 'Perfis Ausentes' =
+			VAR Chave = [Chave Snapshot Selecionado]
+			RETURN CALCULATE(DISTINCTCOUNT(FatoStatusPerfil[Chave Perfil]), TREATAS({Chave}, FatoStatusPerfil[Chave Snapshot Atual]), FatoStatusPerfil[Status do perfil] = "Perfil ausente")
+		formatString: #,##0
+		displayFolder: Resumo
+		lineageTag: 67bd8af9-5468-4d57-95f4-4cfd7e4ae3c5
+
+	/// Quantidade de ocorrências classificadas como movimentação profissional.
+	measure 'Total de Movimentações' =
+			VAR Chave = [Chave Snapshot Selecionado]
+			RETURN COALESCE(CALCULATE(DISTINCTCOUNT(FatoEvento[Chave Evento]), TREATAS({Chave}, FatoEvento[Chave Snapshot Atual]), FatoEvento[Grupo da ocorrência] = "Movimentação profissional"), 0)
+		formatString: #,##0
+		displayFolder: Movimentações
+		lineageTag: 69047837-868c-495a-aeed-bfffcb89c9c6
+
+	/// Quantidade de perfis com ao menos uma movimentação profissional.
+	measure 'Perfis com Movimentação' =
+			VAR Chave = [Chave Snapshot Selecionado]
+			RETURN COALESCE(CALCULATE(DISTINCTCOUNT(FatoEvento[Chave Perfil]), TREATAS({Chave}, FatoEvento[Chave Snapshot Atual]), FatoEvento[Grupo da ocorrência] = "Movimentação profissional"), 0)
+		formatString: #,##0
+		displayFolder: Movimentações
+		lineageTag: 9a82f10b-5e14-4fd4-a0ca-5ee3d7d98a8d
+
+	/// Percentual de perfis comparáveis com movimentação.
+	measure 'Taxa de Movimentação' = DIVIDE([Perfis com Movimentação], [Perfis Comparáveis])
+		formatString: 0.0%
+		displayFolder: Movimentações
+		lineageTag: 1d805565-7840-4108-8951-c04ef4b8e303
+
+	/// Total de correções de dados detectadas.
+	measure 'Total de Correções' =
+			VAR Chave = [Chave Snapshot Selecionado]
+			RETURN COALESCE(CALCULATE(DISTINCTCOUNT(FatoEvento[Chave Evento]), TREATAS({Chave}, FatoEvento[Chave Snapshot Atual]), FatoEvento[Grupo da ocorrência] = "Correção de dados"), 0)
+		formatString: #,##0
+		displayFolder: Qualidade
+		lineageTag: 280b10ec-6bce-45eb-b91f-e07f30526ef5
+
+	/// Total de correspondências de vínculo que permaneceram ambíguas.
+	measure 'Correspondências Ambíguas' =
+			VAR Chave = [Chave Snapshot Selecionado]
+			RETURN COALESCE(CALCULATE(DISTINCTCOUNT(FatoEvento[Chave Evento]), TREATAS({Chave}, FatoEvento[Chave Snapshot Atual]), FatoEvento[Grupo da ocorrência] = "Indeterminação"), 0)
+		formatString: #,##0
+		displayFolder: Qualidade
+		lineageTag: 96ee8cf0-6f70-4942-abfe-d1e5f8160290
+
+	/// Total de vínculos no snapshot selecionado.
+	measure 'Total de Vínculos' =
+			VAR Chave = [Chave Snapshot Selecionado]
+			RETURN CALCULATE(COUNTROWS(FatoVinculoSnapshot), TREATAS({Chave}, FatoVinculoSnapshot[Chave Snapshot]))
+		formatString: #,##0
+		displayFolder: Vínculos
+		lineageTag: b125d0c3-fcba-48ed-8abe-8a29c0a0b5e8
+
+	/// Total de vínculos marcados como atuais.
+	measure 'Vínculos Atuais' =
+			VAR Chave = [Chave Snapshot Selecionado]
+			RETURN COALESCE(CALCULATE(COUNTROWS(FatoVinculoSnapshot), TREATAS({Chave}, FatoVinculoSnapshot[Chave Snapshot]), FatoVinculoSnapshot[Fim rótulo] = "Atual"), 0)
+		formatString: #,##0
+		displayFolder: Vínculos
+		lineageTag: 287406df-543c-4f10-b77d-e54055704a83
+
+	/// Total de problemas de qualidade no snapshot selecionado.
+	measure 'Problemas de Qualidade' =
+			VAR Chave = [Chave Snapshot Selecionado]
+			RETURN CALCULATE(COUNTROWS(FatoQualidadeDados), TREATAS({Chave}, FatoQualidadeDados[Chave Snapshot]))
+		formatString: #,##0
+		displayFolder: Qualidade
+		lineageTag: 0df6a34f-6d88-4b70-9c18-6b276c04c905
+
+	/// Contagem de eventos no comparativo selecionado.
+	measure 'Quantidade de Eventos' =
+			VAR Chave = [Chave Snapshot Selecionado]
+			RETURN CALCULATE(DISTINCTCOUNT(FatoEvento[Chave Evento]), TREATAS({Chave}, FatoEvento[Chave Snapshot Atual]))
+		formatString: #,##0
+		displayFolder: Movimentações
+		lineageTag: 3e107fe0-9454-403e-94b5-24eec6281796
+
+	/// Contagem de eventos respeitando o contexto histórico do eixo.
+	measure 'Quantidade de Eventos Histórico' = DISTINCTCOUNT(FatoEvento[Chave Evento])
+		formatString: #,##0
+		displayFolder: Movimentações
+		lineageTag: 161f29c6-1bf2-47ea-8ddf-66c49b0255dd
+
+	/// Quantidade de perfis por status no comparativo selecionado.
+	measure 'Quantidade de Perfis por Status' =
+			VAR Chave = [Chave Snapshot Selecionado]
+			RETURN CALCULATE(DISTINCTCOUNT(FatoStatusPerfil[Chave Perfil]), TREATAS({Chave}, FatoStatusPerfil[Chave Snapshot Atual]))
+		formatString: #,##0
+		displayFolder: Resumo
+		lineageTag: a7b997a1-c5e2-4b18-aaf3-6401e4518e0c
+
+	/// Texto alternativo do resumo mensal.
+	measure 'Texto Alternativo — Resumo' = "No comparativo " & [Título do Comparativo] & ", " & FORMAT([Perfis com Movimentação], "#,##0") & " perfis apresentaram " & FORMAT([Total de Movimentações], "#,##0") & " movimentações. Há " & FORMAT([Novos Perfis], "#,##0") & " novos perfis, " & FORMAT([Perfis Ausentes], "#,##0") & " perfis ausentes e " & FORMAT([Correspondências Ambíguas], "#,##0") & " correspondências ambíguas."
+		formatString: @
+		displayFolder: Acessibilidade
+		lineageTag: 4abef111-3273-4743-8721-6339154873ee
+
+	column Valor
+		isHidden
+		lineageTag: 08e4c007-d755-44a5-9546-a10a7b4b8ba3
+		sourceColumn: [Valor]
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW("Valor", 1)
+

@@ -1,0 +1,22 @@
+expression pPastaSnapshots = "C:\\Users\\joao.vitor_driva\\Documents\\bi_mov_cargos_RZ3\\dados\\snapshots" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 1f263525-7262-4cfc-9206-d04487f452fa
+
+	annotation PBI_ResultType = Text
+
+expression pScriptPython = ```
+			let
+				Codigo = Text.Combine({
+					"import sys#(lf)from pathlib import Path#(lf)",
+					"pasta_snapshots = Path(r'", pPastaSnapshots, "')#(lf)",
+					"raiz_projeto = next((p for p in pasta_snapshots.parents if (p / 'validacao' / 'movimentos.py').exists()), None)#(lf)",
+					"if raiz_projeto is None: raise FileNotFoundError('Não foi possível localizar validacao/movimentos.py a partir da pasta de snapshots.')#(lf)",
+					"sys.path.insert(0, str(raiz_projeto / 'validacao'))#(lf)",
+					"from movimentos import gerar_tabelas_powerbi#(lf)",
+					"tabelas = gerar_tabelas_powerbi(pasta_snapshots)#(lf)",
+					"DimSnapshot = tabelas['DimSnapshot']#(lf)SeletorComparativo = tabelas['SeletorComparativo']#(lf)DimPerfil = tabelas['DimPerfil']#(lf)DimEmpresa = tabelas['DimEmpresa']#(lf)DimTipoOcorrencia = tabelas['DimTipoOcorrencia']#(lf)DimStatusPerfil = tabelas['DimStatusPerfil']#(lf)FatoPerfilSnapshot = tabelas['FatoPerfilSnapshot']#(lf)FatoVinculoSnapshot = tabelas['FatoVinculoSnapshot']#(lf)FatoStatusPerfil = tabelas['FatoStatusPerfil']#(lf)FatoEvento = tabelas['FatoEvento']#(lf)FatoQualidadeDados = tabelas['FatoQualidadeDados']"
+				})
+			in
+				Codigo
+		```
+	lineageTag: bf52c68e-a088-42b7-a526-67234906a3ab
+

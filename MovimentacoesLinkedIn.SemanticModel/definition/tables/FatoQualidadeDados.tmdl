@@ -1,0 +1,81 @@
+table FatoQualidadeDados
+	lineageTag: e975dd17-0d16-4598-8389-055eb2d10c9b
+
+	column 'Chave Snapshot'
+		dataType: string
+		isHidden
+		lineageTag: 537d0435-3838-429b-89be-e2a494a6b7b8
+		summarizeBy: none
+		sourceColumn: Chave Snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Snapshot'
+		dataType: string
+		lineageTag: 2d8074be-9419-446c-b7ab-de23f5de936e
+		summarizeBy: none
+		sourceColumn: Data Snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Perfil'
+		dataType: string
+		isHidden
+		lineageTag: 209a91da-107f-49be-aadf-7b06df0aecc7
+		summarizeBy: none
+		sourceColumn: Chave Perfil
+
+	column Nome
+		dataType: string
+		lineageTag: 5120c0f6-f808-432c-97a8-9653aa73c608
+		summarizeBy: none
+		sourceColumn: Nome
+
+	column Empresa
+		dataType: string
+		lineageTag: bc44f179-8f5b-432d-947b-6a2f95ff4c93
+		summarizeBy: none
+		sourceColumn: Empresa
+
+	column 'Código do problema'
+		dataType: string
+		lineageTag: e92996ab-70de-49bc-b2a4-eac43a9dc5d8
+		summarizeBy: none
+		sourceColumn: Código do problema
+
+	column Severidade
+		dataType: string
+		lineageTag: c6a630f3-6148-4940-876f-3ab9f72a54fa
+		summarizeBy: none
+		sourceColumn: Severidade
+
+	column Descrição
+		dataType: string
+		lineageTag: 6b5302d1-48b9-4f4b-9ee3-9c46d5159792
+		summarizeBy: none
+		sourceColumn: Descrição
+
+	column Planilha
+		dataType: string
+		lineageTag: fb49b263-7960-46f8-bddf-084f2a89ca71
+		summarizeBy: none
+		sourceColumn: Planilha
+
+	column 'Linha de origem'
+		dataType: string
+		isHidden
+		lineageTag: 7c7bfee2-9ad0-40d0-b536-1304738eac2f
+		summarizeBy: none
+		sourceColumn: Linha de origem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FatoQualidadeDados = m
+		mode: import
+		source =
+				let
+					Fonte = Python.Execute(pScriptPython),
+					Tabela = Fonte{[Name="FatoQualidadeDados"]}[Value]
+				in
+					Tabela
+

@@ -1,0 +1,160 @@
+table FatoEvento
+	lineageTag: f2a7c463-a952-45a3-9bd5-803bf416b609
+
+	column 'Chave Evento'
+		dataType: string
+		isHidden
+		lineageTag: 4038a955-3fac-4eff-ba85-33e078ad9ae8
+		summarizeBy: none
+		sourceColumn: Chave Evento
+
+	column 'Chave Snapshot Anterior'
+		dataType: string
+		isHidden
+		lineageTag: 09f73800-ed31-4906-a7b6-8cc02926418a
+		summarizeBy: none
+		sourceColumn: Chave Snapshot Anterior
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Snapshot Atual'
+		dataType: string
+		isHidden
+		lineageTag: b1ad84ac-7d1b-4cd9-bc88-0e78a6f466d1
+		summarizeBy: none
+		sourceColumn: Chave Snapshot Atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Snapshot Atual'
+		dataType: string
+		lineageTag: a356d164-168c-4a53-9ff2-7ea88cf588f3
+		summarizeBy: none
+		sourceColumn: Data Snapshot Atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Perfil'
+		dataType: string
+		isHidden
+		lineageTag: 76146441-52b9-43c5-a521-2eb93495e222
+		summarizeBy: none
+		sourceColumn: Chave Perfil
+
+	column Nome
+		dataType: string
+		lineageTag: 17ab9dca-68bf-4e4f-86f4-a18ad648e334
+		summarizeBy: none
+		sourceColumn: Nome
+
+	column 'Tipo de ocorrência'
+		dataType: string
+		lineageTag: ece71ba2-bb92-49ff-b2b9-de88c66e7be9
+		summarizeBy: none
+		sourceColumn: Tipo de ocorrência
+
+	column 'Grupo da ocorrência'
+		dataType: string
+		lineageTag: 8c5f83e0-86f1-4738-bbb4-8516f23cd9a4
+		summarizeBy: none
+		sourceColumn: Grupo da ocorrência
+
+	column Narrativa
+		dataType: string
+		lineageTag: 10c7a79e-de73-4d85-bf4a-46c781253535
+		summarizeBy: none
+		sourceColumn: Narrativa
+
+	column 'Empresa anterior'
+		dataType: string
+		lineageTag: ade6234a-0db9-4b09-a1b5-d039223a9e63
+		summarizeBy: none
+		sourceColumn: Empresa anterior
+
+	column 'Empresa atual'
+		dataType: string
+		lineageTag: 5b1d25bd-ea1a-4217-8e68-45587e3abd05
+		summarizeBy: none
+		sourceColumn: Empresa atual
+
+	column 'Cargo anterior'
+		dataType: string
+		lineageTag: c5d4fc7d-468b-4228-b1ca-4667faa364f3
+		summarizeBy: none
+		sourceColumn: Cargo anterior
+
+	column 'Cargo atual'
+		dataType: string
+		lineageTag: 99558ecb-1f7a-4faa-883e-3b1c42ac335b
+		summarizeBy: none
+		sourceColumn: Cargo atual
+
+	column 'Início anterior'
+		dataType: string
+		lineageTag: 6d2bc9d9-99b3-48d1-be88-719ee37c1219
+		summarizeBy: none
+		sourceColumn: Início anterior
+
+	column 'Início atual'
+		dataType: string
+		lineageTag: 25468e96-ab70-4ce0-a30d-972a6d6471de
+		summarizeBy: none
+		sourceColumn: Início atual
+
+	column 'Fim anterior'
+		dataType: string
+		lineageTag: 7b47b4b7-48e4-4912-a75c-948c2cee7207
+		summarizeBy: none
+		sourceColumn: Fim anterior
+
+	column 'Fim atual'
+		dataType: string
+		lineageTag: ca37a99f-a33c-4089-8e2c-39e1ea450d15
+		summarizeBy: none
+		sourceColumn: Fim atual
+
+	column Confiança
+		dataType: string
+		lineageTag: f163d881-6a73-4e05-ad7c-d2db2526ff00
+		summarizeBy: none
+		sourceColumn: Confiança
+
+	column 'Precisão temporal'
+		dataType: string
+		lineageTag: 20635661-7a78-43be-ba44-ef2987b28856
+		summarizeBy: none
+		sourceColumn: Precisão temporal
+
+	column 'É movimentação'
+		dataType: string
+		lineageTag: a579557d-dcdf-43bc-83ea-89231c15e840
+		summarizeBy: none
+		sourceColumn: É movimentação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'É correção'
+		dataType: string
+		lineageTag: 7031e3c4-0c0c-4832-800a-63a4e86591f5
+		summarizeBy: none
+		sourceColumn: É correção
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'É ambiguidade'
+		dataType: string
+		lineageTag: 1ad4a669-e91e-4058-8d06-17f41e309b30
+		summarizeBy: none
+		sourceColumn: É ambiguidade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FatoEvento = m
+		mode: import
+		source =
+				let
+					Fonte = Python.Execute(pScriptPython),
+					Tabela = Fonte{[Name="FatoEvento"]}[Value]
+				in
+					Tabela
+

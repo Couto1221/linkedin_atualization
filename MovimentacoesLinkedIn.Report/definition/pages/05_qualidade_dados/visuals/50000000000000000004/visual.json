@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "50000000000000000004",
+  "position": {
+    "x": 644,
+    "y": 104,
+    "z": 300,
+    "height": 250,
+    "width": 606,
+    "tabOrder": 300
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoQualidadeDados"
+                    }
+                  },
+                  "Property": "Código do problema"
+                }
+              },
+              "queryRef": "FatoQualidadeDados.Código do problema",
+              "nativeQueryRef": "Código do problema",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Problemas de Qualidade"
+                }
+              },
+              "queryRef": "Medidas.Problemas de Qualidade",
+              "nativeQueryRef": "Problemas de Qualidade"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Problemas de Qualidade"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Problemas por tipo'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

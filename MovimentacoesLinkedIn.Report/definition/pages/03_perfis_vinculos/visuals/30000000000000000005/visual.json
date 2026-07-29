@@ -1,0 +1,164 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "30000000000000000005",
+  "position": {
+    "x": 504,
+    "y": 260,
+    "z": 400,
+    "height": 436,
+    "width": 746,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoVinculoSnapshot"
+                    }
+                  },
+                  "Property": "Nome"
+                }
+              },
+              "queryRef": "FatoVinculoSnapshot.Nome",
+              "nativeQueryRef": "Nome"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoVinculoSnapshot"
+                    }
+                  },
+                  "Property": "Empresa"
+                }
+              },
+              "queryRef": "FatoVinculoSnapshot.Empresa",
+              "nativeQueryRef": "Empresa"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoVinculoSnapshot"
+                    }
+                  },
+                  "Property": "Cargo"
+                }
+              },
+              "queryRef": "FatoVinculoSnapshot.Cargo",
+              "nativeQueryRef": "Cargo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoVinculoSnapshot"
+                    }
+                  },
+                  "Property": "Início rótulo"
+                }
+              },
+              "queryRef": "FatoVinculoSnapshot.Início rótulo",
+              "nativeQueryRef": "Início rótulo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoVinculoSnapshot"
+                    }
+                  },
+                  "Property": "Fim rótulo"
+                }
+              },
+              "queryRef": "FatoVinculoSnapshot.Fim rótulo",
+              "nativeQueryRef": "Fim rótulo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoVinculoSnapshot"
+                    }
+                  },
+                  "Property": "Tipo"
+                }
+              },
+              "queryRef": "FatoVinculoSnapshot.Tipo",
+              "nativeQueryRef": "Tipo"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Vínculos por perfil'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AlternatingRowsNew'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

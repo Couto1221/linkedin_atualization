@@ -1,0 +1,28 @@
+model MovimentacoesLinkedIn
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DimSnapshot","SeletorComparativo","DimPerfil","DimEmpresa","DimTipoOcorrencia","DimStatusPerfil","FatoPerfilSnapshot","FatoVinculoSnapshot","FatoStatusPerfil","FatoEvento","FatoQualidadeDados","pPastaSnapshots","pScriptPython"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimSnapshot
+ref table SeletorComparativo
+ref table DimPerfil
+ref table DimEmpresa
+ref table DimTipoOcorrencia
+ref table DimStatusPerfil
+ref table FatoPerfilSnapshot
+ref table FatoVinculoSnapshot
+ref table FatoStatusPerfil
+ref table FatoEvento
+ref table FatoQualidadeDados
+ref table Medidas
+
